@@ -1,13 +1,22 @@
 <?php
-// analisar texto 
-function analisarTexto($texto) {
+function analisarTexto($texto)
+{
     $palavras = str_word_count($texto);
     $caracteres = strlen($texto);
-    $frases = substr_count($texto, '.') + substr_count($texto, '!') + substr_count($texto, '?');
-    
+
+    preg_match_all('/[aeiouáàãâéêíóôõú]/iu', $texto, $vogais);
+    $qtdVogais = count($vogais[0]);
+
+    preg_match_all('/[bcdfghjklmnpqrstvwxyz]/iu', $texto, $consoantes);
+    $qtdConsoantes = count($consoantes[0]);
+
     return [
-        'palavras' => $palavras,
-        'caracteres' => $caracteres,
-        'frases' => $frases
+        "Palavras" => $palavras,
+        "Caracteres" => $caracteres,
+        "Vogais" => $qtdVogais,
+        "Consoantes" => $qtdConsoantes
     ];
-}?>
+}
+
+print_r(analisarTexto("Programação em PHP"));
+?>
